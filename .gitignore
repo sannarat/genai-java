@@ -1,0 +1,53 @@
+# Copyright (C) 2018-2026 Intel Corporation
+# SPDX-License-Identifier: Apache-2.0
+
+# Build directories & CMake artifacts
+build/
+build-*/
+cmake-build-*/
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+compile_commands.json
+Makefile
+*.ninja
+.ninja_deps
+.ninja_log
+CTestTestfile.cmake
+Testing/
+
+# Native binaries
+*.so
+*.dylib
+*.dll
+*.a
+*.o
+*.obj
+
+# Java / Kotlin / Android artifacts
+*.class
+*.jar
+*.dex
+*.apk
+out/
+target/
+.gradle/
+local.properties
+
+# IDEs & editors
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Model weights, tokenizers & benchmark dumps (never commit large binaries)
+models/
+*.bin
+*.xml
+*.safetensors
+*.gguf
+*.onnx
+reference_outputs/
