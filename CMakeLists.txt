@@ -14,9 +14,9 @@ option(BUILD_JAVA_BINDINGS "Build pure Java JAR (zero external dependencies)" ON
 option(BUILD_SAMPLES "Build Java and Kotlin CLI sample targets" ON)
 option(BUILD_TESTS "Build JUnit 5 test suite" ON)
 
-set(OPENVINO_INSTALL_DIR "/home/sannarat/openvino-android/openvino-install"
+set(OPENVINO_INSTALL_DIR ""
         CACHE PATH "Path to OpenVINO installation root containing runtime/include")
-set(OPENVINO_ANDROID_JNILIBS_DIR "/home/sannarat/openvino-android/jniLibs/arm64-v8a"
+set(OPENVINO_ANDROID_JNILIBS_DIR ""
         CACHE PATH "Path to prebuilt Android arm64-v8a OpenVINO .so libraries")
 set(JUNIT_PLATFORM_JAR ""
         CACHE FILEPATH "Path to junit-platform-console-standalone.jar for JUnit 5 tests")
