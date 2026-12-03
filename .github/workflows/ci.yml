@@ -37,7 +37,7 @@ jobs:
           while IFS= read -r sha; do
             [ -z "$sha" ] && continue
             msg=$(git log -1 --format="%B" "$sha")
-            if ! echo "$msg" | grep -Eq "^Signed-off-by: .+ <.+@.+>$"; then
+            if ! echo "$msg" \vert{} grep -Eq "^Signed-off-by: .+ <.+@.+>$"; then
               echo "::error::Commit $sha is missing a valid 'Signed-off-by: Name <email>' trailer."
               exit 1
             fi
@@ -79,7 +79,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y clang-format
-          find cpp -type f \( -name '*.cpp' -o -name '*.hpp' -o -name '*.h' \) \
+          find cpp -type f \(-name '*.cpp' -o -name '*.hpp' -o -name '*.h'\) \
             -exec clang-format --dry-run --Werror {} +
 
   build-and-test-linux:
@@ -171,9 +171,9 @@ jobs:
         run: |
           OV_ANDROID="${{ runner.temp }}/openvino-android"
           mkdir -p "$OV_ANDROID"
-          ARCHIVE_URL="https://storage.openvinotoolkit.org/repositories/openvino_genai/packages/2026.0/android/openvino_genai_android_${{ env.OPENVINO_GENAI_VERSION }}.0_arm64.tar.gz"
+          ARCHIVE_URL="https://github.com/sannarat/genai-java/releases/download/ci-deps-v1/openvino-android-arm64-2026.0.0.tar.gz"
           curl -fL "$ARCHIVE_URL" -o "${{ runner.temp }}/ov_android.tar.gz"
-          tar -xzf "${{ runner.temp }}/ov_android.tar.gz" -C "$OV_ANDROID" --strip-components=1
+          tar -xzf "${{ runner.temp }}/ov_android.tar.gz" -C "$OV_ANDROID"
           echo "install_dir=$OV_ANDROID" >> "$GITHUB_OUTPUT"
 
       - name: Configure & Cross-Compile libopenvino_genai_jni.so
@@ -183,8 +183,8 @@ jobs:
             -DANDROID_ABI=arm64-v8a \
             -DANDROID_PLATFORM=android-30 \
             -DCMAKE_BUILD_TYPE=Release \
-            -DOPENVINO_INSTALL_DIR="${{ steps.ov_android.outputs.install_dir }}" \
-            -DOPENVINO_ANDROID_JNILIBS_DIR="${{ steps.ov_android.outputs.install_dir }}/runtime/lib/aarch64" \
+            -DOPENVINO_INSTALL_DIR="${{ steps.ov_android.outputs.install_dir }}/openvino-install" \
+            -DOPENVINO_ANDROID_JNILIBS_DIR="${{ steps.ov_android.outputs.install_dir }}/jniLibs/arm64-v8a" \
             -DBUILD_JAVA_BINDINGS=OFF \
             -DBUILD_SAMPLES=OFF \
             -DBUILD_TESTS=OFF
