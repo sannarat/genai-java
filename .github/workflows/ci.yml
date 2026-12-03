@@ -37,7 +37,7 @@ jobs:
           while IFS= read -r sha; do
             [ -z "$sha" ] && continue
             msg=$(git log -1 --format="%B" "$sha")
-            if ! echo "$msg" \vert{} grep -Eq "^Signed-off-by: .+ <.+@.+>$"; then
+            if ! echo "$msg" | grep -Eq "^Signed-off-by: .+ <.+@.+>$"; then
               echo "::error::Commit $sha is missing a valid 'Signed-off-by: Name <email>' trailer."
               exit 1
             fi
@@ -79,7 +79,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y clang-format
-          find cpp -type f \( -name '*.cpp' -o -name '*.hpp' -o -name '*.h'\) \
+          find cpp -type f -regextype posix-extended -regex '.*\.(cpp|hpp|h)' \
             -exec clang-format --dry-run --Werror {} +
 
   build-and-test-linux:
